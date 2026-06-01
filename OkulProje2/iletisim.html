@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim - Zımbainyo</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="kapsayici">
+            <nav>
+                <div class="sol">
+                    <a href="anasayfa.html" class="logo">
+                        <img src="foto/logo.jpeg" alt="Logo" class="logo-img">
+                        Zımba<span>inyo</span>
+                    </a>
+                </div>
+                <div class="sag">
+                    <div class="hamburger" id="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <ul class="nav-links" id="navLinks">
+                        <li><a href="anasayfa.html">Ana Sayfa</a></li>
+                        <li><a href="arabalar.html">Arabalar</a></li>
+                        <li><a href="karsilastirma.html">Karşılaştırma</a></li>
+                        <li><a href="iletisim.html" class="active">İletişim</a></li>
+                        <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="kapsayici">
+                <h1>İletişim</h1>
+                <p>Sorularınız için bize ulaşın</p>
+            </div>
+        </section>
+
+        <section class="bolum">
+            <div class="kapsayici">
+                <div class="iletisim-form">
+                    <h2>Bizimle İletişime Geçin</h2>
+                    <form id="iletisimForm">
+                        <div class="form-grup">
+                            <label>Adınız Soyadınız</label>
+                            <input type="text" name="ad" required>
+                        </div>
+                        <div class="form-grup">
+                            <label>E-posta</label>
+                            <input type="email" name="eposta" required>
+                        </div>
+                        <div class="form-grup">
+                            <label>Konu</label>
+                            <input type="text" name="konu" required>
+                        </div>
+                        <div class="form-grup">
+                            <label>Mesajınız</label>
+                            <textarea name="mesaj" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-gonder">Gönder</button>
+                    </form>
+                </div>
+                
+                <div class="iletisim-bilgi">
+                    <h3>İletişim Bilgileri</h3>
+                    <p><strong>Adres:</strong> İstanbul, Türkiye</p>
+                    <p><strong>Telefon:</strong> +90 212 555 0123</p>
+                    <p><strong>E-posta:</strong> info@zimbainyo.com</p>
+                    <p><strong>Çalışma Saatleri:</strong> Pazartesi - Cumartesi: 09:00 - 18:00</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="kapsayici">
+            <p>&copy; 2026 Zımbainyo. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

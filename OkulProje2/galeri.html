@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri - Zımbainyo</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <section class="logo-bolum">
+        <div class="kapsayici">
+            <img src="foto/logo.jpeg" alt="Logo" class="logo-img">
+            <h1 class="site-baslik">Zımbainyo</h1>
+            <p class="site-alt-baslik">Premium Araç Galerisi</p>
+        </div>
+    </section>
+
+    <section class="hero">
+        <div class="kapsayici">
+            <h1>Zımbainyo'ya Hoş Geldiniz</h1>
+            <p>Türkiye'nin en özel lüks araç galerisi</p>
+        </div>
+    </section>
+
+    <section class="galeri-bolum">
+        <div class="kapsayici">
+            <h2 class="bolum-baslik">Özel Araç Filomuz</h2>
+            <div class="araba-grid" id="arabaGrid"></div>
+        </div>
+    </section>
+
+    <div class="modal" id="arabaModal">
+        <div class="modal-icerik">
+            <img src="" alt="" class="modal-resim" id="modalResim">
+            <div class="modal-bilgi">
+                <h3 class="modal-baslik" id="modalBaslik"></h3>
+                <p class="modal-aciklama" id="modalAciklama"></p>
+                <div class="modal-ozellikler" id="modalOzellikler"></div>
+                <button class="btn-kapat" onclick="modalKapat()">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="alt-menu">
+        <div class="kapsayici">
+            <div class="menu-icerik">
+                <a href="anasayfa.html" class="menu-link">🏠 Ana Sayfa</a>
+                <a href="arabalar.html" class="menu-link">🚗 Araçlar</a>
+                <a href="karsilastirma.html" class="menu-link">⚖️ Karşılaştırma</a>
+                <a href="iletisim.html" class="menu-link">📞 İletişim</a>
+            </div>
+        </div>
+    </nav>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

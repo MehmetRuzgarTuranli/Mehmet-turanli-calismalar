@@ -1,0 +1,838 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fafafa;
+    color: #1a1a1a;
+    line-height: 1.6;
+}
+
+.kapsayici {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-bottom: 1px solid #e8e8e8;
+    z-index: 1000;
+    padding: 0.5rem 0;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sol {
+    display: flex;
+    align-items: center;
+}
+
+.sag {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    text-decoration: none;
+}
+
+.logo-img {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+}
+
+.logo span {
+    color: #007AFF;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links.mobile-active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    gap: 0.5rem;
+}
+
+.nav-links.mobile-active li {
+    width: 100%;
+}
+
+.nav-links.mobile-active a {
+    display: block;
+    padding: 1rem;
+    width: 100%;
+    text-align: center;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 4px;
+    padding: 0.5rem;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: #1a1a1a;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.nav-links a {
+    color: #666666;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+}
+
+.nav-links a:hover {
+    color: #000000;
+}
+
+.nav-links a.active {
+    color: #000000;
+    background-color: #f0f0f0;
+}
+
+main {
+    margin-top: 80px;
+    min-height: calc(100vh - 80px);
+}
+
+.hero {
+    padding: 3rem 0;
+    text-align: center;
+    background: #ffffff;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.hero p {
+    font-size: 1rem;
+    color: #666666;
+}
+
+.video-bolum {
+    padding: 2rem 0;
+    background: #ffffff;
+}
+
+.animasyon-video {
+    width: 80%;
+    max-width: 800px;
+    margin: 0 auto;
+    display: block;
+    border-radius: 12px;
+}
+
+@media (max-width: 768px) {
+    .animasyon-video {
+        width: 95%;
+    }
+}
+
+.bolum {
+    padding: 4rem 0;
+}
+
+.bolum-baslik {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.araba-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.araba-kart {
+    background: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.araba-kart:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.araba-kart img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.araba-bilgi {
+    padding: 1.5rem;
+}
+
+.araba-bilgi h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.araba-bilgi p {
+    color: #666666;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.araba-bilgi button {
+    background: #000000;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    width: 100%;
+}
+
+.araba-bilgi button:hover {
+    background: #333333;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-icerik {
+    background: #ffffff;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-resim {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.modal-bilgi {
+    padding: 2rem;
+}
+
+.modal-baslik {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+}
+
+.modal-aciklama {
+    color: #666666;
+    margin-bottom: 1rem;
+}
+
+.modal-ozellikler {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.ozellik-item {
+    background: #f8f8f8;
+    padding: 0.8rem;
+    border-radius: 6px;
+}
+
+.ozellik-item span {
+    font-size: 0.8rem;
+    color: #666666;
+    display: block;
+    margin-bottom: 0.2rem;
+}
+
+.ozellik-item strong {
+    font-weight: 600;
+}
+
+.btn-kapat {
+    background: #666666;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: 500;
+}
+
+.btn-kapat:hover {
+    background: #333333;
+}
+
+footer {
+    background: #ffffff;
+    padding: 1.5rem 0;
+    text-align: center;
+    border-top: 1px solid #f0f0f0;
+}
+
+footer p {
+    color: #666666;
+    font-size: 0.85rem;
+}
+
+.neden-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.neden-kart {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 2.5rem;
+    text-align: center;
+    border: 1px solid #f0f0f0;
+}
+
+.neden-kart:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+}
+
+.neden-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.neden-kart h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.neden-kart p {
+    color: #666666;
+}
+
+.iletisim-form {
+    background: #ffffff;
+    border-radius: 25px;
+    padding: 3rem;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .iletisim-form {
+        padding: 2rem 1.5rem;
+    }
+}
+
+.form-grup {
+    margin-bottom: 2rem;
+}
+
+.form-grup label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+}
+
+.form-grup input,
+.form-grup textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #f0f0f0;
+    border-radius: 15px;
+    font-size: 1rem;
+}
+
+.form-grup input:focus,
+.form-grup textarea:focus {
+    outline: none;
+    border-color: #007AFF;
+}
+
+.btn-gonder {
+    background: #007AFF;
+    color: white;
+    padding: 1rem;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+}
+
+.btn-gonder:hover {
+    background: #0056CC;
+}
+
+.iletisim-bilgi {
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.iletisim-bilgi h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.iletisim-bilgi p {
+    margin-bottom: 0.8rem;
+}
+
+.karsilastirma-kapsayici {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.secim-grup {
+    margin-bottom: 1.5rem;
+}
+
+.secim-grup label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.secim-grup select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #f0f0f0;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.btn-karsilastir {
+    background: #007AFF;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 2rem auto;
+    display: block;
+}
+
+.btn-karsilastir:hover {
+    background: #0056CC;
+}
+
+.karsilastirma-sonuc {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.karsilastirma-araba {
+    background: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.karsilastirma-araba img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.karsilastirma-araba h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.karsilastirma-araba table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.karsilastirma-araba td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #f0f0f0;
+    text-align: left;
+}
+
+.karsilastirma-araba td:first-child {
+    font-weight: 600;
+    color: #666666;
+    width: 40%;
+}
+
+.galeri-bolum {
+    padding: 2rem 0;
+}
+
+.logo-bolum {
+    padding: 3rem 0;
+    text-align: center;
+}
+
+.site-baslik {
+    font-size: 2.5rem;
+    margin: 1rem 0;
+}
+
+.site-alt-baslik {
+    color: #666666;
+}
+
+.alt-menu {
+    background: #ffffff;
+    padding: 1rem 0;
+    border-top: 1px solid #f0f0f0;
+}
+
+.menu-icerik {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.menu-link {
+    text-decoration: none;
+    color: #666666;
+    font-weight: 500;
+}
+
+.menu-link:hover {
+    color: #000000;
+}
+
+.hakkimizda-icerik {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.hakkimizda-icerik p {
+    margin-bottom: 1.5rem;
+    color: #666666;
+}
+
+.galeri-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.galeri-item {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #f0f0f0;
+}
+
+.galeri-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.galeri-item h3 {
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.dijital-saat {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.9);
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    z-index: 1001;
+}
+
+@media (max-width: 1024px) {
+    .kapsayici {
+        padding: 0 1.5rem;
+    }
+    
+    .nav-links {
+        gap: 1.5rem;
+    }
+    
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+    
+    .araba-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+    
+    .nav-links {
+        display: none;
+    }
+    
+    header {
+        padding: 0.8rem 0;
+    }
+    
+    main {
+        margin-top: 70px;
+    }
+    
+    .kapsayici {
+        padding: 0 1rem;
+    }
+    
+    .hero {
+        padding: 2rem 0;
+    }
+    
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+    
+    .hero p {
+        font-size: 0.9rem;
+    }
+    
+    .bolum {
+        padding: 2.5rem 0;
+    }
+    
+    .bolum-baslik {
+        font-size: 1.6rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .araba-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .araba-kart img {
+        height: 200px;
+    }
+    
+    .neden-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .neden-kart {
+        padding: 2rem;
+    }
+    
+    .modal-icerik {
+        width: 95%;
+        max-width: 95%;
+    }
+    
+    .modal-resim {
+        height: 250px;
+    }
+    
+    .modal-bilgi {
+        padding: 1.5rem;
+    }
+    
+    .modal-ozellikler {
+        grid-template-columns: 1fr;
+    }
+    
+    .galeri-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .galeri-item img {
+        height: 200px;
+    }
+    
+    .karsilastirma-sonuc {
+        grid-template-columns: 1fr;
+    }
+    
+    .iletisim-form {
+        padding: 1.5rem;
+    }
+    
+    .form-grup input,
+    .form-grup textarea {
+        padding: 0.8rem;
+        font-size: 0.95rem;
+    }
+    
+    .menu-icerik {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .dijital-saat {
+        top: 10px;
+        right: 10px;
+        font-size: 0.9rem;
+        padding: 8px 12px;
+    }
+    
+    .logo-img {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .logo {
+        font-size: 1.1rem;
+    }
+    
+    footer {
+        padding: 1.2rem 0;
+    }
+    
+    footer p {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 1.5rem;
+    }
+    
+    .hero p {
+        font-size: 0.85rem;
+    }
+    
+    .bolum-baslik {
+        font-size: 1.4rem;
+    }
+    
+    .araba-bilgi {
+        padding: 1.2rem;
+    }
+    
+    .araba-bilgi h3 {
+        font-size: 1rem;
+    }
+    
+    .neden-kart {
+        padding: 1.5rem;
+    }
+    
+    .neden-icon {
+        font-size: 2.5rem;
+    }
+    
+    .neden-kart h3 {
+        font-size: 1.3rem;
+    }
+    
+    .modal-resim {
+        height: 200px;
+    }
+    
+    .modal-baslik {
+        font-size: 1.1rem;
+    }
+    
+    .btn-gonder,
+    .btn-karsilastir,
+    .araba-bilgi button,
+    .btn-kapat {
+        padding: 0.9rem;
+        font-size: 1rem;
+    }
+    
+    .secim-grup select {
+        padding: 0.6rem;
+        font-size: 0.95rem;
+    }
+    
+    .karsilastirma-araba img {
+        height: 180px;
+    }
+    
+    .site-baslik {
+        font-size: 2rem;
+    }
+    
+    .logo-img {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .logo {
+        font-size: 1rem;
+    }
+}
